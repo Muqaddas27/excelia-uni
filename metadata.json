@@ -1,0 +1,5 @@
+{
+  "name": "Excelia University",
+  "description": "A professional, modern college website for Excelia University, featuring academic departments, admissions, faculty, and campus life.",
+  "requestFramePermissions": ["geolocation"]
+}

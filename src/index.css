@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght,SOFT@9..144,300..900,80&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", serif;
+
+  /* Global brand palette (light mode defaults) */
+  --color-blue-50: #f5f8ff;
+  --color-blue-100: #e6eeff;
+  --color-blue-200: #c8d9ff;
+  --color-blue-300: #a7c2ff;
+  --color-blue-400: #7a9fff;
+  --color-blue-500: #567ee8;
+  --color-blue-600: #3f63cb;
+  --color-blue-700: #324fa6;
+  --color-blue-800: #2b4288;
+  --color-blue-900: #24376f;
+  --color-blue-950: #182449;
+
+  --color-indigo-50: #f3f5ff;
+  --color-indigo-100: #e5e9ff;
+  --color-indigo-200: #cfd7ff;
+  --color-indigo-300: #b1beff;
+  --color-indigo-400: #8d9dff;
+  --color-indigo-500: #6c7def;
+  --color-indigo-600: #5564d5;
+  --color-indigo-700: #454fb0;
+  --color-indigo-800: #393f8e;
+  --color-indigo-900: #31376f;
+  --color-indigo-950: #1d2147;
+
+  --color-emerald-50: #eefcf8;
+  --color-emerald-100: #d6f8ef;
+  --color-emerald-200: #a9f0dc;
+  --color-emerald-300: #75e3c5;
+  --color-emerald-400: #44cea8;
+  --color-emerald-500: #22b58f;
+  --color-emerald-600: #159374;
+  --color-emerald-700: #12755e;
+  --color-emerald-800: #125f4d;
+  --color-emerald-900: #124f42;
+  --color-emerald-950: #082f27;
+
+  --color-orange-50: #fff9ed;
+  --color-orange-100: #fff0cd;
+  --color-orange-200: #ffdd94;
+  --color-orange-300: #ffc45a;
+  --color-orange-400: #f8ab2a;
+  --color-orange-500: #e79312;
+  --color-orange-600: #c5750d;
+  --color-orange-700: #9d5b10;
+  --color-orange-800: #804813;
+  --color-orange-900: #6a3d14;
+  --color-orange-950: #3a1f08;
+
+  --color-purple-50: #f6f4ff;
+  --color-purple-100: #ede8ff;
+  --color-purple-200: #dcd0ff;
+  --color-purple-300: #c2acff;
+  --color-purple-400: #a283ff;
+  --color-purple-500: #855ff4;
+  --color-purple-600: #6f47dd;
+  --color-purple-700: #5935ba;
+  --color-purple-800: #4a2f95;
+  --color-purple-900: #3f2a79;
+  --color-purple-950: #271a4b;
+
+  --color-rose-50: #fff3f2;
+  --color-rose-100: #ffe4e2;
+  --color-rose-200: #ffc9c4;
+  --color-rose-300: #ffa8a1;
+  --color-rose-400: #ff8075;
+  --color-rose-500: #f55d51;
+  --color-rose-600: #d9463a;
+  --color-rose-700: #b3372f;
+  --color-rose-800: #942f2a;
+  --color-rose-900: #7b2d2a;
+  --color-rose-950: #43110f;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .dark {
+    /* Dark mode palette overrides for better contrast */
+    --color-blue-300: #b6c9ff;
+    --color-blue-400: #9db6ff;
+    --color-blue-500: #84a2ff;
+    --color-blue-600: #6f90ff;
+    --color-blue-700: #5d7be9;
+    --color-blue-800: #4964c5;
+    --color-blue-900: #364c97;
+    --color-blue-950: #1f2f60;
+
+    --color-indigo-400: #acb6ff;
+    --color-indigo-500: #96a3ff;
+    --color-indigo-600: #808fff;
+    --color-indigo-700: #6e7be3;
+
+    --color-emerald-300: #8eebd1;
+    --color-emerald-400: #66dfbc;
+    --color-emerald-500: #3ccda6;
+    --color-emerald-600: #25b38d;
+    --color-emerald-700: #1c956f;
+
+    --color-orange-300: #ffd28f;
+    --color-orange-400: #ffbc5f;
+    --color-orange-500: #f3a83a;
+    --color-orange-600: #df9224;
+    --color-orange-700: #bf7518;
+
+    --color-purple-300: #d0bcff;
+    --color-purple-400: #b89bff;
+    --color-purple-500: #9f7dff;
+    --color-purple-600: #8a64ef;
+    --color-purple-700: #744dcc;
+
+    --color-rose-300: #ffbbb5;
+    --color-rose-400: #ff9b92;
+    --color-rose-500: #f67b70;
+    --color-rose-600: #df6257;
+    --color-rose-700: #bf4b43;
+  }
+  
+  body {
+    @apply font-sans text-slate-900 dark:text-slate-50 antialiased bg-slate-50 dark:bg-slate-950 transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 bg-amber-300 text-slate-950 rounded font-bold text-lg hover:bg-amber-200 transition-all shadow-xl shadow-amber-300/20 flex items-center justify-center;
+  }
+  
+  .btn-secondary {
+    @apply px-8 py-4 bg-slate-900/80 backdrop-blur-md text-white border border-slate-700 rounded font-bold text-lg hover:bg-slate-800 transition-all flex items-center justify-center;
+  }
+
+  .card {
+    @apply bg-white dark:bg-slate-900 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 transition-all duration-300;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto;
+  }
+
+  @media (max-width: 640px) {
+    .section-title {
+      @apply text-3xl leading-tight;
+    }
+
+    .section-subtitle {
+      @apply text-base leading-relaxed;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      @apply px-6 py-3 text-base;
+    }
+  }
+}
