@@ -66,7 +66,6 @@ export default function Faculty() {
         title="Our Faculty"
         description="Learn with accomplished professors, researchers, and mentors dedicated to helping you grow academically and professionally."
         backgroundImage="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&q=80&w=2200"
-        centered
         ctaLabel="Contact Admissions"
         ctaTo="/contact"
         secondaryLabel="Explore Departments"
